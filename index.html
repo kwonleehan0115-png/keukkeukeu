@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>큭크크 · 영상 속 번호 검색소</title>
+  <style>
+    :root {
+      --bg: #07090f;
+      --card: #111623;
+      --border: rgba(255, 255, 255, 0.1);
+      --neon: #00f0ff;
+      --accent: #facc15;
+      --rocket: #38bdf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 50% 0%, #111c35 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      min-height: 100vh;
+      padding-bottom: 56px;
+    }
+    .ftc-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 9, 15, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(250, 204, 21, 0.3);
+      padding: 10px 14px;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #fde68a;
+      line-height: 1.4;
+    }
+    .wrap {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 22px 16px;
+    }
+    .hero {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .badge-ch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(0, 240, 255, 0.12);
+      border: 1px solid rgba(0, 240, 255, 0.4);
+      color: var(--neon);
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -0.6px;
+      margin-bottom: 6px;
+    }
+    .sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .search-box {
+      position: relative;
+      margin: 18px 0 22px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 16px 18px 16px 48px;
+      border-radius: 18px;
+      border: 2px solid rgba(0, 240, 255, 0.5);
+      background: rgba(17, 22, 35, 0.96);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 800;
+      outline: none;
+      box-shadow: 0 10px 30px rgba(0, 240, 255, 0.12);
+    }
+    .search-input::placeholder {
+      color: #64748b;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .search-icon {
+      position: absolute;
+      left: 17px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 19px;
+      color: var(--neon);
+      font-weight: 900;
+    }
+    .grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card {
+      display: flex;
+      gap: 14px;
+      padding: 14px;
+      border-radius: 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+      align-items: center;
+    }
+    .card:active, .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--neon);
+    }
+    .card--exact {
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 28px rgba(250, 204, 21, 0.22);
+    }
+    .thumb {
+      width: 96px;
+      height: 96px;
+      border-radius: 14px;
+      object-fit: cover;
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .info {
+      flex: 1;
+      min-width: 0;
+    }
+    .row-top {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .num-pill {
+      background: var(--accent);
+      color: #090d16;
+      font-size: 14px;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 8px;
+    }
+    .rocket-pill {
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: var(--rocket);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .title {
+      font-size: 15.5px;
+      font-weight: 800;
+      line-height: 1.32;
+      margin-bottom: 4px;
+      word-break: keep-all;
+    }
+    .meme {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 9px;
+      line-height: 1.35;
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 7px 13px;
+      border-radius: 10px;
+    }
+    .empty {
+      text-align: center;
+      padding: 44px 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="ftc-bar" id="ftcBar">
+    이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+  </div>
+  <main class="wrap">
+    <header class="hero">
+      <div class="badge-ch">🎬 <span id="chName">큭크크</span> 공식 좌표 보관함</div>
+      <h1>영상 속 <span style="color:var(--accent)">#번호</span>만 입력하세요</h1>
+      <p class="sub">번호를 치면 해당 아이템 최저가 좌표가 0.1초 만에 바로 뜹니다</p>
+    </header>
+
+    <div class="search-box">
+      <span class="search-icon">#</span>
+      <input
+        id="qInput"
+        class="search-input"
+        type="search"
+        inputmode="search"
+        placeholder="번호 또는 키워드 입력 (예: 101)"
+        autocomplete="off"
+      />
+    </div>
+
+    <section id="cardList" class="grid"></section>
+  </main>
+
+  <script>
+    let allItems = [];
+    const qInput = document.getElementById("qInput");
+    const cardList = document.getElementById("cardList");
+
+    function esc(s) {
+      const d = document.createElement("div");
+      d.textContent = s || "";
+      return d.innerHTML;
+    }
+
+    function render(query) {
+      const raw = (query || "").trim().replace(/^#/, "").replace(/번$/, "").toLowerCase();
+      const list = !raw
+        ? allItems
+        : allItems.filter((it) => {
+            const numStr = String(it.number || "");
+            const blob = `${numStr} ${it.title || ""} ${it.productName || ""} ${it.memeCaption || ""}`.toLowerCase();
+            return blob.includes(raw);
+          });
+
+      if (!list.length) {
+        cardList.innerHTML = `<div class="empty">검색 결과가 없습니다. 영상 마지막 화면의 <b>#번호</b>를 다시 확인해 주세요!</div>`;
+        return;
+      }
+
+      cardList.innerHTML = list
+        .map((it) => {
+          const isExact = raw && String(it.number) === raw;
+          const imgHtml = it.imageUrl
+            ? `<img class="thumb" src="${esc(it.imageUrl)}" alt="${esc(it.title)}" loading="lazy" />`
+            : `<div class="thumb" style="display:flex;align-items:center;justify-content:center;background:#1e293b;font-size:26px;">🎁</div>`;
+          const rocketHtml = it.isRocket ? `<span class="rocket-pill">🚀 로켓배송</span>` : "";
+          const priceTxt = it.priceText ? ` · ${esc(it.priceText)}` : "";
+          return `
+            <a class="card ${isExact ? "card--exact" : ""}" href="${esc(it.affiliateUrl || "#")}" target="_blank" rel="noopener noreferrer sponsored">
+              ${imgHtml}
+              <div class="info">
+                <div class="row-top">
+                  <span class="num-pill">#${esc(String(it.number))}번</span>
+                  ${rocketHtml}
+                </div>
+                <div class="title">${esc(it.title || it.productName)}</div>
+                ${it.memeCaption ? `<div class="meme">${esc(it.memeCaption)}</div>` : ""}
+                <span class="cta-btn">쿠팡 최저가 좌표 열기${priceTxt} →</span>
+              </div>
+            </a>
+          `;
+        })
+        .join("");
+    }
+
+    async function boot() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const initialQ = urlParams.get("n") || urlParams.get("q") || "";
+      if (initialQ) qInput.value = initialQ;
+
+      try {
+        const res = await fetch("./products.json?t=" + Date.now());
+        const data = await res.json();
+        if (data.channelName) document.getElementById("chName").textContent = data.channelName;
+        if (data.disclosure) document.getElementById("ftcBar").textContent = data.disclosure;
+        allItems = Array.isArray(data) ? data : (data.items || []);
+      } catch (e) {
+        allItems = [];
+      }
+      render(qInput.value);
+    }
+
+    qInput.addEventListener("input", (e) => render(e.target.value));
+    boot();
+  </script>
+</body>
+</html>
