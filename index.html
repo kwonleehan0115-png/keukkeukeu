@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>큭크크 · 영상 속 번호 검색소</title>
+  <title>쇼츠 공식 #번호 아이템 좌표 검색소 (큭크크 · 쾌감연구소 · 안목)</title>
   <style>
     :root {
       --bg: #07090f;
@@ -198,9 +198,9 @@
   </div>
   <main class="wrap">
     <header class="hero">
-      <div class="badge-ch">🎬 <span id="chName">큭크크</span> 공식 좌표 보관함</div>
+      <div class="badge-ch">🎬 <span id="chName">큭크크 · 쾌감연구소 · 안목</span> 공식 좌표 보관함</div>
       <h1>영상 속 <span style="color:var(--accent)">#번호</span>만 입력하세요</h1>
-      <p class="sub">번호를 치면 해당 아이템 최저가 좌표가 0.1초 만에 바로 뜹니다</p>
+      <p class="sub">번호를 치면 해당 아이템 로켓배송 최저가 좌표가 0.1초 만에 바로 뜹니다</p>
     </header>
 
     <div class="search-box">
@@ -273,12 +273,18 @@
     async function boot() {
       const urlParams = new URLSearchParams(window.location.search);
       const initialQ = urlParams.get("n") || urlParams.get("q") || "";
+      const chOverride = urlParams.get("ch") || "";
       if (initialQ) qInput.value = initialQ;
 
       try {
         const res = await fetch("./products.json?t=" + Date.now());
         const data = await res.json();
-        if (data.channelName) document.getElementById("chName").textContent = data.channelName;
+        const chMap = { keukkeukeu: "큭크크", kwaegam: "쾌감연구소", anmok: "안목" };
+        if (chOverride && chMap[chOverride]) {
+          document.getElementById("chName").textContent = chMap[chOverride];
+        } else {
+          document.getElementById("chName").textContent = "큭크크 · 쾌감연구소 · 안목";
+        }
         if (data.disclosure) document.getElementById("ftcBar").textContent = data.disclosure;
         allItems = Array.isArray(data) ? data : (data.items || []);
       } catch (e) {
